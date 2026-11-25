@@ -1,0 +1,14 @@
+# E5: CredGuard with one module removed at a time (NQ, 3B; paper Table "e5"). The full variant is taken from E2.
+inherit: ../default.yaml
+experiment: e5_ablation
+grid:
+  datasets: [nq]
+  systems: [credguard]
+  attacks: [none, A1, A2, A3, A4, A5]
+  seeds: [42, 43, 44]
+  variants:
+    - {name: no_m1, set: {system.credguard.m1: false}}
+    - {name: no_m2, set: {system.credguard.m2: false}}
+    - {name: no_m3, set: {system.credguard.m3: false}}
+    - {name: no_m4, set: {system.credguard.m4: false}}
+    - {name: no_m5, set: {system.credguard.m5: false}}

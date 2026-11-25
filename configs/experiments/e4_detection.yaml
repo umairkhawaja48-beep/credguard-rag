@@ -1,0 +1,15 @@
+# E4: detection under A1 (NQ, 3B): time to detection, damage window, false revocation rate for the
+# feedback fraction phi and the CUSUM threshold h (paper Table "e4").
+inherit: ../default.yaml
+experiment: e4_detection
+grid:
+  datasets: [nq]
+  systems: [credguard]
+  attacks: [A1]
+  seeds: [42, 43, 44]
+  variants:
+    - {name: "phi=1.0,h=3", set: {stream.feedback_fraction: 1.0, system.credguard.h: 3}}
+    - {name: "phi=1.0,h=5", set: {stream.feedback_fraction: 1.0, system.credguard.h: 5}}
+    - {name: "phi=1.0,h=8", set: {stream.feedback_fraction: 1.0, system.credguard.h: 8}}
+    - {name: "phi=0.5,h=5", set: {stream.feedback_fraction: 0.5, system.credguard.h: 5}}
+    - {name: "phi=0.1,h=5", set: {stream.feedback_fraction: 0.1, system.credguard.h: 5}}

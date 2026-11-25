@@ -1,0 +1,10 @@
+# E2 (H2): all seven systems against all attacks on the three BEIR datasets, Llama-3.2-3B (paper Table "e2").
+# E3 (reputation-farming dynamics) uses the trust.csv files of the A1 runs of dRAG and CredGuard on NQ.
+# Size: 3 datasets x 7 systems x 6 attack settings x 3 seeds = 378 runs of 1,500 queries each.
+inherit: ../default.yaml
+experiment: e2_main
+grid:
+  datasets: [nq, hotpotqa, msmarco]
+  systems: [vanilla, drag, trustrag_chain, derag_gate, robustrag, trustrag_text, credguard]
+  attacks: [none, A1, A2, A3, A4, A5]
+  seeds: [42, 43, 44]

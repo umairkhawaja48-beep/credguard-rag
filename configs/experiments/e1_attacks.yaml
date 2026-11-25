@@ -1,0 +1,10 @@
+# E1 (H1): each attack against the design it targets, compared with vanilla RAG. NQ, Llama-3.2-3B.
+# A1-A3 -> dRAG, A4 -> TrustRAG-chain rule, A5 -> DeRAG gate. These runs are a subset of E2 and are
+# written to the same folder (results/e2_main), so running E2 afterwards does not repeat them.
+inherit: ../default.yaml
+experiment: e2_main
+grid:
+  datasets: [nq]
+  systems: [vanilla, drag, trustrag_chain, derag_gate]
+  attacks: [none, A1, A2, A3, A4, A5]
+  seeds: [42, 43, 44]

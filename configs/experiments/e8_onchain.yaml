@@ -1,0 +1,13 @@
+# E8: CredGuard on-chain (every batch written to the CredGuardRegistry contract) versus centralized.
+# Needs a local node:  cd contracts && npm install && npx hardhat compile && npx hardhat node
+# Each on-chain run also checks that contract state == simulator state (metrics.json: chain_state_mismatches).
+inherit: ../default.yaml
+experiment: e8_onchain
+grid:
+  datasets: [nq]
+  systems: [credguard]
+  attacks: [none, A1, A2, A3, A4, A5]
+  seeds: [42, 43, 44]
+  variants:
+    - {name: centralized, set: {chain.enabled: false}}
+    - {name: onchain, set: {chain.enabled: true}}

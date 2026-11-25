@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "CredGuard-RAG: code for source reputation attacks and defenses for blockchain-based RAG"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Bilal
+    given-names: Hafiz Muhammad
+    orcid: "https://orcid.org/0000-0003-4357-869X"
+  - family-names: Tariq
+    given-names: Umair
+  - family-names: Aneeq
+    given-names: Muhammad
+  - family-names: Anwaar
+    given-names: Muhammad
+preferred-citation:
+  type: article
+  title: "Source Reputation Attacks and Defenses for Blockchain-Based Retrieval-Augmented Generation in Smart-City Knowledge Services"
+  authors:
+    - family-names: Bilal
+      given-names: Hafiz Muhammad
+    - family-names: Tariq
+      given-names: Umair
+    - family-names: Aneeq
+      given-names: Muhammad
+    - family-names: Anwaar
+      given-names: Muhammad
+  journal: "AI"
+  publisher:
+    name: MDPI
+  status: submitted

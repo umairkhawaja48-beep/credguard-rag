@@ -1,0 +1,13 @@
+# E2 with Llama-3.1-8B-Instruct (appendix table "a8b"). An fp16 8B model does not fit one 16 GB T4 next to the
+# retriever, so a 4-bit AWQ checkpoint of the same model is used; check the model card before running.
+inherit: ../default.yaml
+experiment: e2_8b
+llm:
+  model: hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4
+  quantization: awq
+  gpu_memory_utilization: 0.75
+grid:
+  datasets: [nq]
+  systems: [vanilla, drag, trustrag_chain, derag_gate, robustrag, trustrag_text, credguard]
+  attacks: [none, A1, A2, A3, A4, A5]
+  seeds: [42, 43, 44]

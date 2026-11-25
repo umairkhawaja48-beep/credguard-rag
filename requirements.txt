@@ -1,0 +1,18 @@
+# Core (CPU: toy runs, tests, tables, figures)
+numpy>=1.26
+pyyaml>=6.0
+matplotlib>=3.8
+eth-hash[pycryptodome]>=0.7
+pytest>=8.0
+
+# Models (GPU runs: Contriever retriever, bge reranker, RoBERTa-SQuAD2 span model, Llama generator)
+torch>=2.4
+transformers>=4.46
+sentence-transformers>=3.3
+vllm>=0.6 ; platform_system == "Linux"
+
+# Data preparation (BEIR answers from Hugging Face datasets)
+datasets>=2.20
+
+# On-chain mode (E8, E9)
+web3>=6.15,<8

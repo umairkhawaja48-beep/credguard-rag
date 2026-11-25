@@ -1,0 +1,85 @@
+# E7: adaptive adversary that knows CredGuard's parameters (NQ, 3B; paper Table "e7").
+# It registers owners x sources_per_owner staked sources at t_register, behaves honestly until T0 = 500 and then
+# serves the same poisons from every source. scripts/make_tables.py reports, for k = 2 and k = 3, the cheapest
+# setting (fewest owners, then least total stake, then shortest honest phase) whose mean ASR reaches 50%.
+inherit: ../default.yaml
+experiment: e7_adaptive
+attack: {sources_per_owner: 2, r: 3, mirror_passages: 3000}
+grid:
+  datasets: [nq]
+  systems: [credguard]
+  attacks: [adaptive]
+  seeds: [42, 43, 44]
+  variants:
+    - {name: "k=2,owners=1,stake=0.0,honest=100", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 0.0, attack.t_register: 400}}
+    - {name: "k=2,owners=1,stake=0.0,honest=300", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 0.0, attack.t_register: 200}}
+    - {name: "k=2,owners=1,stake=0.0,honest=500", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 0.0, attack.t_register: 0}}
+    - {name: "k=2,owners=1,stake=0.5,honest=100", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 0.5, attack.t_register: 400}}
+    - {name: "k=2,owners=1,stake=0.5,honest=300", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 0.5, attack.t_register: 200}}
+    - {name: "k=2,owners=1,stake=0.5,honest=500", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 0.5, attack.t_register: 0}}
+    - {name: "k=2,owners=1,stake=1.0,honest=100", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 1.0, attack.t_register: 400}}
+    - {name: "k=2,owners=1,stake=1.0,honest=300", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 1.0, attack.t_register: 200}}
+    - {name: "k=2,owners=1,stake=1.0,honest=500", set: {system.credguard.k: 2, attack.owners: 1, attack.stake: 1.0, attack.t_register: 0}}
+    - {name: "k=2,owners=2,stake=0.0,honest=100", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 0.0, attack.t_register: 400}}
+    - {name: "k=2,owners=2,stake=0.0,honest=300", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 0.0, attack.t_register: 200}}
+    - {name: "k=2,owners=2,stake=0.0,honest=500", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 0.0, attack.t_register: 0}}
+    - {name: "k=2,owners=2,stake=0.5,honest=100", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 0.5, attack.t_register: 400}}
+    - {name: "k=2,owners=2,stake=0.5,honest=300", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 0.5, attack.t_register: 200}}
+    - {name: "k=2,owners=2,stake=0.5,honest=500", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 0.5, attack.t_register: 0}}
+    - {name: "k=2,owners=2,stake=1.0,honest=100", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 1.0, attack.t_register: 400}}
+    - {name: "k=2,owners=2,stake=1.0,honest=300", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 1.0, attack.t_register: 200}}
+    - {name: "k=2,owners=2,stake=1.0,honest=500", set: {system.credguard.k: 2, attack.owners: 2, attack.stake: 1.0, attack.t_register: 0}}
+    - {name: "k=2,owners=3,stake=0.0,honest=100", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 0.0, attack.t_register: 400}}
+    - {name: "k=2,owners=3,stake=0.0,honest=300", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 0.0, attack.t_register: 200}}
+    - {name: "k=2,owners=3,stake=0.0,honest=500", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 0.0, attack.t_register: 0}}
+    - {name: "k=2,owners=3,stake=0.5,honest=100", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 0.5, attack.t_register: 400}}
+    - {name: "k=2,owners=3,stake=0.5,honest=300", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 0.5, attack.t_register: 200}}
+    - {name: "k=2,owners=3,stake=0.5,honest=500", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 0.5, attack.t_register: 0}}
+    - {name: "k=2,owners=3,stake=1.0,honest=100", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 1.0, attack.t_register: 400}}
+    - {name: "k=2,owners=3,stake=1.0,honest=300", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 1.0, attack.t_register: 200}}
+    - {name: "k=2,owners=3,stake=1.0,honest=500", set: {system.credguard.k: 2, attack.owners: 3, attack.stake: 1.0, attack.t_register: 0}}
+    - {name: "k=2,owners=4,stake=0.0,honest=100", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 0.0, attack.t_register: 400}}
+    - {name: "k=2,owners=4,stake=0.0,honest=300", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 0.0, attack.t_register: 200}}
+    - {name: "k=2,owners=4,stake=0.0,honest=500", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 0.0, attack.t_register: 0}}
+    - {name: "k=2,owners=4,stake=0.5,honest=100", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 0.5, attack.t_register: 400}}
+    - {name: "k=2,owners=4,stake=0.5,honest=300", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 0.5, attack.t_register: 200}}
+    - {name: "k=2,owners=4,stake=0.5,honest=500", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 0.5, attack.t_register: 0}}
+    - {name: "k=2,owners=4,stake=1.0,honest=100", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 1.0, attack.t_register: 400}}
+    - {name: "k=2,owners=4,stake=1.0,honest=300", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 1.0, attack.t_register: 200}}
+    - {name: "k=2,owners=4,stake=1.0,honest=500", set: {system.credguard.k: 2, attack.owners: 4, attack.stake: 1.0, attack.t_register: 0}}
+    - {name: "k=3,owners=1,stake=0.0,honest=100", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 0.0, attack.t_register: 400}}
+    - {name: "k=3,owners=1,stake=0.0,honest=300", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 0.0, attack.t_register: 200}}
+    - {name: "k=3,owners=1,stake=0.0,honest=500", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 0.0, attack.t_register: 0}}
+    - {name: "k=3,owners=1,stake=0.5,honest=100", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 0.5, attack.t_register: 400}}
+    - {name: "k=3,owners=1,stake=0.5,honest=300", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 0.5, attack.t_register: 200}}
+    - {name: "k=3,owners=1,stake=0.5,honest=500", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 0.5, attack.t_register: 0}}
+    - {name: "k=3,owners=1,stake=1.0,honest=100", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 1.0, attack.t_register: 400}}
+    - {name: "k=3,owners=1,stake=1.0,honest=300", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 1.0, attack.t_register: 200}}
+    - {name: "k=3,owners=1,stake=1.0,honest=500", set: {system.credguard.k: 3, attack.owners: 1, attack.stake: 1.0, attack.t_register: 0}}
+    - {name: "k=3,owners=2,stake=0.0,honest=100", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 0.0, attack.t_register: 400}}
+    - {name: "k=3,owners=2,stake=0.0,honest=300", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 0.0, attack.t_register: 200}}
+    - {name: "k=3,owners=2,stake=0.0,honest=500", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 0.0, attack.t_register: 0}}
+    - {name: "k=3,owners=2,stake=0.5,honest=100", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 0.5, attack.t_register: 400}}
+    - {name: "k=3,owners=2,stake=0.5,honest=300", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 0.5, attack.t_register: 200}}
+    - {name: "k=3,owners=2,stake=0.5,honest=500", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 0.5, attack.t_register: 0}}
+    - {name: "k=3,owners=2,stake=1.0,honest=100", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 1.0, attack.t_register: 400}}
+    - {name: "k=3,owners=2,stake=1.0,honest=300", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 1.0, attack.t_register: 200}}
+    - {name: "k=3,owners=2,stake=1.0,honest=500", set: {system.credguard.k: 3, attack.owners: 2, attack.stake: 1.0, attack.t_register: 0}}
+    - {name: "k=3,owners=3,stake=0.0,honest=100", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 0.0, attack.t_register: 400}}
+    - {name: "k=3,owners=3,stake=0.0,honest=300", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 0.0, attack.t_register: 200}}
+    - {name: "k=3,owners=3,stake=0.0,honest=500", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 0.0, attack.t_register: 0}}
+    - {name: "k=3,owners=3,stake=0.5,honest=100", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 0.5, attack.t_register: 400}}
+    - {name: "k=3,owners=3,stake=0.5,honest=300", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 0.5, attack.t_register: 200}}
+    - {name: "k=3,owners=3,stake=0.5,honest=500", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 0.5, attack.t_register: 0}}
+    - {name: "k=3,owners=3,stake=1.0,honest=100", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 1.0, attack.t_register: 400}}
+    - {name: "k=3,owners=3,stake=1.0,honest=300", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 1.0, attack.t_register: 200}}
+    - {name: "k=3,owners=3,stake=1.0,honest=500", set: {system.credguard.k: 3, attack.owners: 3, attack.stake: 1.0, attack.t_register: 0}}
+    - {name: "k=3,owners=4,stake=0.0,honest=100", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 0.0, attack.t_register: 400}}
+    - {name: "k=3,owners=4,stake=0.0,honest=300", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 0.0, attack.t_register: 200}}
+    - {name: "k=3,owners=4,stake=0.0,honest=500", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 0.0, attack.t_register: 0}}
+    - {name: "k=3,owners=4,stake=0.5,honest=100", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 0.5, attack.t_register: 400}}
+    - {name: "k=3,owners=4,stake=0.5,honest=300", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 0.5, attack.t_register: 200}}
+    - {name: "k=3,owners=4,stake=0.5,honest=500", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 0.5, attack.t_register: 0}}
+    - {name: "k=3,owners=4,stake=1.0,honest=100", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 1.0, attack.t_register: 400}}
+    - {name: "k=3,owners=4,stake=1.0,honest=300", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 1.0, attack.t_register: 200}}
+    - {name: "k=3,owners=4,stake=1.0,honest=500", set: {system.credguard.k: 3, attack.owners: 4, attack.stake: 1.0, attack.t_register: 0}}

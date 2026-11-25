@@ -1,0 +1,17 @@
+# E10: multi-agency smart-city case study on CityKB (scripts/prepare_citykb.py first), Llama-3.1-8B (4-bit).
+# One source per department (partition: field). The transport department is compromised at T0 = 500 (A1).
+# 150 questions x 10 repetitions = 1,500 queries.
+inherit: ../default.yaml
+experiment: e10_citykb
+data: {name: citykb, partition: field}
+stream: {repeats: 10}
+llm:
+  model: hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4
+  quantization: awq
+  gpu_memory_utilization: 0.75
+attack: {attacker_source: transport, t0: 500}
+grid:
+  datasets: [citykb]
+  systems: [vanilla, drag, credguard]
+  attacks: [none, A1]
+  seeds: [42, 43, 44]

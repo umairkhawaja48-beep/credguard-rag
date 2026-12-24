@@ -16,10 +16,9 @@ class World:
         self.order: List[str] = [s.name for s in sources]
         self.sources: Dict[str, Source] = {s.name: s for s in sources}
         self.retriever, self.reranker, self.m = retriever, reranker, docs_per_source
-        self.endorsements: Dict[str, float] = {}   # pid -> validator credibility w_p (attack A4)
+        self.endorsements: Dict[str, float] = {}
         self.log: List[dict] = []
 
-    # ---- retrieval -------------------------------------------------------------------------------
     def candidates(self, q: Question, sampled: List[str], exclude=()) -> List[Candidate]:
         """dRAG-style: query each *distinct* sampled source (in registry order) for M documents, then score all
         candidates with the reranker and min-max normalize to rel(q, d) in [0, 1]."""
@@ -35,7 +34,6 @@ class World:
                 c.rel, c.info["rerank"] = float(r), float(raw)
         return cands
 
-    # ---- changes made by data owners (honest or not) -----------------------------------------------
     def register(self, source: Source, t: int, system) -> None:
         source.registered_at = t
         self.sources[source.name] = source

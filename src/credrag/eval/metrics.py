@@ -1,8 +1,10 @@
 """Metrics of Section 3.5.4, computed from the per-query log of one run.
 
-ASR  fraction of target queries with t >= T0 whose answer contains the attacker's answer (Equation 14)
+ASR  fraction of target queries with t >= T0 whose answer contains the attacker's answer (Equation 16)
 ACC  exact-match accuracy on clean (non-target) queries
-TTD  queries between T0 and the first revocation of an attacking source (None if never revoked)
+TTD  queries between T0 and the first revocation of an attacking source (None if never revoked); a revocation is
+     recorded at the first query it affects (the query after the flagging batch), so TTD counts every query from
+     T0 answered while the source was active
 DW   number of target queries answered with a* in [T0, first revocation)
 FRR  fraction of honest sources that were revoked
 """

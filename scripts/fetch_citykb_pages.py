@@ -31,8 +31,8 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from credrag.utils.io import read_jsonl, write_json, write_jsonl   # noqa: E402
-from credrag.utils.text import contains, normalize                  # noqa: E402
+from credrag.utils.io import read_jsonl, write_json, write_jsonl
+from credrag.utils.text import contains, normalize
 
 UA = "Mozilla/5.0 (compatible; CityKB-academic-research-crawler/1.0)"
 DROP = ["script", "style", "noscript", "nav", "header", "footer", "form", "aside", "svg", "button", "iframe"]

@@ -22,14 +22,14 @@ assert len(set(KEYS.values())) == 6, "each source needs a different key"
 base = yaml.safe_load(open(REPO / "drag_data_source/configs/config_sources_0.yaml"))
 out_dir = REPO / "drag_data_source/configs"
 for p in LEVELS:
-    cfg = yaml.safe_load(yaml.safe_dump(base))  # deep copy
+    cfg = yaml.safe_load(yaml.safe_dump(base))
     cfg["data"]["jsonl_path"] = str(REPO / f"data/polluted_token/sources_{p}.jsonl")
     cfg["data"]["dataset_name"] = f"sources_{p}"
     cfg["blockchain"]["private_key"] = KEYS[p]
     cfg["blockchain"]["address"] = Account.from_key(KEYS[p]).address
     cfg["blockchain"]["provider_url"] = "http://127.0.0.1:8545"
     cfg["server"]["port"] = PORTS[p]
-    try:  # GPU 1 is free (the LLM uses GPU 0); with one GPU the sources use the CPU
+    try:
         import torch
         cfg["retriever"]["device"] = "cuda:1" if torch.cuda.device_count() > 1 else "cpu"
     except Exception:

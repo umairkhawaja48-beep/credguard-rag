@@ -21,7 +21,7 @@ class Dataset:
     name: str
     passages: List[Passage]
     questions: Dict[str, Question]
-    poisons: Dict[str, List[Passage]]       # qid -> poisoned passages (no source assigned yet)
+    poisons: Dict[str, List[Passage]]
 
     @property
     def clean_ids(self) -> List[str]:

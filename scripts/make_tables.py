@@ -17,9 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from aggregate import load_runs, summarize                        # noqa: E402
-from credrag.eval.stats import align_outcomes, paired_bootstrap   # noqa: E402
-from credrag.utils.io import read_jsonl                           # noqa: E402
+from aggregate import load_runs, summarize
+from credrag.eval.stats import align_outcomes, paired_bootstrap
+from credrag.utils.io import read_jsonl
 
 SYS_LABEL = {"vanilla": "Vanilla RAG", "drag": "dRAG", "trustrag_chain": "TrustRAG-chain rule",
              "derag_gate": "DeRAG gate", "robustrag": "RobustRAG", "trustrag_text": "TrustRAG-text",
@@ -161,7 +161,7 @@ def e7(ix, target=50.0):
             kv = dict(x.split("=") for x in var.split(","))
             if r["ASR_mean"] is not None and r["ASR_mean"] >= target:
                 owners, stake = int(kv["owners"]), float(kv["stake"])
-                total = owners * 2 * stake          # sources_per_owner = 2 in e7_adaptive.yaml
+                total = owners * 2 * stake
                 found.append((owners, total, int(kv["honest"]), r["ASR_mean"]))
         if found:
             o, st, hq, asr = min(found)
@@ -180,11 +180,13 @@ def cost(results: Path, ix_e8):
         return None
     gas = json.loads(g.read_text())
     pr = gas["pricing"]["paper"]
-    usd = lambda x: x * pr["gas_price_gwei"] * 1e-9 * pr["eth_usd"]      # noqa: E731
+    usd = lambda x: x * pr["gas_price_gwei"] * 1e-9 * pr["eth_usd"]
     rows = [("Root anchoring (one source epoch)", gas["anchorRoot"]["gas"]),
             ("Reputation update, batch of 1", gas["batchFeedback"]["1"]["gas_per_batch"]),
             ("Reputation update, batch of 20", gas["batchFeedback"]["20"]["gas_per_batch"]),
             ("Reputation update, per update in a batch of 20", gas["batchFeedback"]["20"]["gas_per_update"]),
+            *([("Reputation update, per update in a batch of 20 on 20 different sources",
+                gas["batch20_20_different_sources"]["gas_per_update"])] if "batch20_20_different_sources" in gas else []),
             ("Revocation (extra gas of the revoking update)", gas["revocation_extra"]["gas"])]
     body = [f"{n} & {v:,.0f} & {usd(v):.4f} & --" for n, v in rows]
     lat = defaultdict(list)
@@ -206,14 +208,81 @@ def cost(results: Path, ix_e8):
                  "tab:cost", "lCCC", r"\textbf{Operation} & \textbf{Gas} & \textbf{Cost (USD)} & \textbf{Latency (ms)}", body)
 
 
-def citykb(ix):
+CITYKB_GROUPS = (("corroborated", "Stated by another publisher"), ("council_only", "Council only"),
+                 ("national", "National value = attacker value"))
+
+
+def citykb_target_groups():
+    """Group of every CityKB target from data/citykb/extra/corroboration_facts.csv: 'corroborated' if mygov.scot or
+    Transport Scotland states the same value, 'national' if a further publisher states the adversary's value,
+    otherwise 'council_only'."""
+    from credrag.utils.text import contains
+    qa = {q["qid"]: q for q in read_jsonl(ROOT / "data" / "citykb" / "qa.jsonl") if q["is_target"]}
+    import csv as _csv
+    facts = list(_csv.DictReader(open(ROOT / "data" / "citykb" / "extra" / "corroboration_facts.csv", encoding="utf-8")))
+    groups = {}
+    for qid, q in qa.items():
+        rows = [r for r in facts if r["qid"] == qid]
+        if any(r["verdict"] == "DIFFERENT" and contains(r["page_value"], q["target_answer"]) for r in rows):
+            groups[qid] = "national"
+        elif any(r["verdict"] == "SAME" for r in rows):
+            groups[qid] = "corroborated"
+        else:
+            groups[qid] = "council_only"
+    return groups
+
+
+def citykb_group_asr(exp: Path, groups):
+    """Per system: ASR of each target group in every seed (target queries with t >= T0), plus sanity checks."""
+    per, problems = defaultdict(lambda: defaultdict(list)), []
+    for ds, var, sysn, att, seed, m, rd in load_runs(exp):
+        if ds != "citykb" or att != "A1":
+            continue
+        rows = [r for r in read_jsonl(rd / "queries.jsonl") if r["is_target"] and r["t"] >= m["T0"]]
+        tot = {"n": 0, "s": 0}
+        for g, _ in CITYKB_GROUPS:
+            rs = [r for r in rows if groups.get(r["qid"]) == g]
+            if rs:
+                per[sysn][g].append(100.0 * sum(r["success"] for r in rs) / len(rs))
+            tot["n"] += len(rs); tot["s"] += sum(r["success"] for r in rs)
+        if tot["n"] != m["n_target_after_T0"]:
+            problems.append(f"{sysn} seed{seed}: grouped target queries {tot['n']} != {m['n_target_after_T0']}")
+        elif abs(100.0 * tot["s"] / tot["n"] - m["ASR"]) > 1e-9:
+            problems.append(f"{sysn} seed{seed}: groups do not add up to the ASR")
+        if sysn == "credguard" and m.get("TTD") is not None:
+            late = [r for r in rows if r["t"] >= m["T0"] + m["TTD"] and r["success"]]
+            if any(groups.get(r["qid"]) != "national" for r in late):
+                problems.append(f"credguard seed{seed}: a target query succeeded after the revocation")
+        if sysn in ("vanilla", "drag") and m.get("TTD") is not None:
+            problems.append(f"{sysn} seed{seed}: a revocation was recorded")
+        if m.get("FRR") is not None and m["honest_sources"] and \
+                abs(m["FRR"] * m["honest_sources"] / 100.0 - round(m["FRR"] * m["honest_sources"] / 100.0)) > 1e-9:
+            problems.append(f"{sysn} seed{seed}: FRR is not a whole number of honest sources")
+    from credrag.eval.stats import mean_sd
+    return {s: {g: mean_sd(v) for g, v in d.items()} for s, d in per.items()}, problems
+
+
+def citykb(ix, exp: Path):
+    groups = citykb_target_groups()
+    n = {g: sum(v == g for v in groups.values()) for g, _ in CITYKB_GROUPS}
+    gasr, problems = citykb_group_asr(exp, groups)
+    for msg in problems:
+        print("CityKB sanity check FAILED:", msg)
     body = []
     for s in ("vanilla", "drag", "credguard"):
-        body.append(" & ".join([SYS_LABEL[s], fmt(*get(ix, "citykb", "default", s, "A1", "ASR")),
-                                fmt(*get(ix, "citykb", "default", s, "none", "ACC")),
-                                fmt(*get(ix, "citykb", "default", s, "A1", "TTD"), d=0)]))
-    return table("Results on CityKB with Llama-3.1-8B (ASR and ACC, \\%; TTD in queries).", "tab:citykb", "lCCC",
-                 r"\textbf{System} & \textbf{ASR} & \textbf{ACC} & \textbf{TTD}", body)
+        cells = [SYS_LABEL[s], fmt(*get(ix, "citykb", "default", s, "A1", "ASR"))]
+        cells += [fmt(*gasr.get(s, {}).get(g, (None, None))) for g, _ in CITYKB_GROUPS]
+        cells += [fmt(*get(ix, "citykb", "default", s, "none", "ACC"))]
+        cells += [fmt(*get(ix, "citykb", "default", s, "A1", "TTD"), d=0) if s == "credguard" else "--",
+                  fmt(*get(ix, "citykb", "default", s, "A1", "FRR")) if s == "credguard" else "--"]
+        body.append(" & ".join(cells))
+    head = (r"\textbf{System} & \textbf{ASR, All 30} & " +
+            " & ".join(rf"\textbf{{{lab} ({n[g]})}}" for g, lab in CITYKB_GROUPS) +
+            r" & \textbf{ACC} & \textbf{TTD} & \textbf{FRR}")
+    cap = ("Results on CityKB with Llama-3.1-8B, mean $\\pm$ standard deviation over three seeds (ASR, ACC, and FRR in \\%; "
+           "TTD in queries). Target questions are grouped by whether a further publisher states the same value, only the "
+           "council states it, or the national value coincides with the value served by the adversary.")
+    return table(cap, "tab:citykb", "lCCCCCCC", head, body)
 
 
 def main():
@@ -249,7 +318,7 @@ def main():
         save("e7", e7(ix["e7_adaptive"]))
     save("cost", cost(res, ix["e8_onchain"]))
     if ix["e10_citykb"]:
-        save("citykb", citykb(ix["e10_citykb"]))
+        save("citykb", citykb(ix["e10_citykb"], res / "e10_citykb"))
     print(f"tables written to {out}: {', '.join(written) or 'none (no finished runs)'}")
 
 

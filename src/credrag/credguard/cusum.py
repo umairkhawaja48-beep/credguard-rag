@@ -1,4 +1,4 @@
-"""M5: one-sided CUSUM change detector on the error indicator x_t (Equation 12), per source:
+"""M5: one-sided CUSUM change detector on the error indicator x_t (Equation 14), per source:
 
     C_i <- max(0, C_i + x_t - mu0_i - kappa_c), flag when C_i > h.
 
@@ -15,8 +15,8 @@ from .fixedpoint import SCALE, to_fp
 class CusumParams:
     h: float = 5.0
     kappa: float = 0.05
-    mu0_default: float = 0.5   # used until a source has warm-up data
-    mu0_min_events: int = 10   # fewer warm-up events than this -> mu0_default
+    mu0_default: float = 0.5
+    mu0_min_events: int = 10
 
     @property
     def h_fp(self) -> int: return to_fp(self.h)

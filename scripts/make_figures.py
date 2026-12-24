@@ -19,14 +19,14 @@ from collections import defaultdict
 from pathlib import Path
 
 os.environ.setdefault("MPLBACKEND", "Agg")
-import matplotlib.pyplot as plt   # noqa: E402
-import numpy as np                # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from aggregate import summarize           # noqa: E402
-from credrag.utils.io import read_jsonl   # noqa: E402
+from aggregate import summarize
+from credrag.utils.io import read_jsonl
 
 COL = {"drag": "#c0392b", "credguard": "#1f6fb2"}
 LAB = {"drag": "dRAG", "credguard": "CredGuard"}
@@ -104,7 +104,7 @@ def fig3(res: Path, out: Path):
                         marker="o", ms=4, lw=1.4, capsize=2, label=f"{LAB[s]} ASR")
             acc = sorted((float(r["variant"].split("=")[1]), r) for r in rows
                          if r["variant"].startswith(param + "=") and r["system"] == s and r["attack"] == "none")
-            src = acc if acc else pts      # ACC from attack-free runs if present, else from the attacked runs
+            src = acc if acc else pts
             ax2.errorbar([p[0] for p in src], [p[1]["ACC_mean"] for p in src], yerr=[p[1]["ACC_sd"] or 0 for p in src],
                          color=COL[s], marker="s", mfc="white", ms=4, lw=1.0, ls="--", capsize=2, label=f"{LAB[s]} ACC")
         ax.set_title(f"({letter}) {title}", fontsize=9)

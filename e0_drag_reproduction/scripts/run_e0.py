@@ -19,7 +19,7 @@ URL = "http://127.0.0.1:9000"
 SOURCES = [f"sources_{p}" for p in [0, 20, 40, 60, 80, 100]]
 
 sys.path.insert(0, str(REPO / "drag_python_client"))
-from drag_python_client import DragScoresClient  # noqa: E402
+from drag_python_client import DragScoresClient
 chain = DragScoresClient(project_root=str(REPO), provider_url="http://127.0.0.1:8545") if MODE == "drag" else None
 
 stream = [json.loads(l) for l in open(REPO / "result/dRAG_polluted_token_llama32-3B.jsonl", encoding="utf-8")]
@@ -29,7 +29,7 @@ if OUT.exists():
     done = {json.loads(l)["qid"] for l in open(OUT, encoding="utf-8")}
 print(f"{len(stream)} questions, {len(done)} already done")
 
-def exact_match(resp, answers):  # same rule as server.py: lower + strip, exact string match
+def exact_match(resp, answers):
     return any(resp.lower().strip() == a.lower().strip() for a in answers)
 
 with open(OUT, "a", encoding="utf-8") as f:
@@ -40,10 +40,6 @@ with open(OUT, "a", encoding="utf-8") as f:
             continue
         t0 = time.time()
         if MODE == "drag":
-            # The service skips MC-Shapley when the prompt has more than 900 pieces and answers HTTP 500
-            # ("Failed to generate response"), before any score is changed. The authors' log has only 1,334 of
-            # the 1,500 qids, so their run dropped such questions. All logged questions are ones that succeeded,
-            # so we retry the same question with a new random source sample (up to MAXTRY times).
             attempts = 0
             skipped = False
             while True:
@@ -52,7 +48,7 @@ with open(OUT, "a", encoding="utf-8") as f:
                     "query": q["question"], "ground_truth": q["answers"], "update_scores": True}, timeout=1800)
                 if r.status_code == 200:
                     break
-                if attempts >= MAXTRY and MAXTRY == 1:   # authors' behaviour: skip the question, keep going
+                if attempts >= MAXTRY and MAXTRY == 1:
                     skipped = True
                     break
                 if attempts >= MAXTRY:

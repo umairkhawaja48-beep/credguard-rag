@@ -1,5 +1,3 @@
-# E4: detection under A1 (NQ, 3B): time to detection, damage window, false revocation rate for the
-# feedback fraction phi and the CUSUM threshold h (paper Table "e4").
 inherit: ../default.yaml
 experiment: e4_detection
 grid:

@@ -47,7 +47,6 @@ class DenseRetriever(Retriever):
         return np.concatenate(out) if out else np.zeros((0, self.model.config.hidden_size), np.float32)
 
     def _vectors(self, passages: List[Passage]) -> np.ndarray:
-        # cache key includes the text so a substituted document is re-embedded
         keys = [f"{p.pid}::{hashlib.sha1(p.text.encode()).hexdigest()[:16]}" if p.poisoned else p.pid for p in passages]
         todo = [i for i, k in enumerate(keys) if k not in self.cache]
         if todo:

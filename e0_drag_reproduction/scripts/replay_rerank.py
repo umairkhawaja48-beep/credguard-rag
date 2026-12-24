@@ -12,7 +12,7 @@ N = int(sys.argv[1]) if len(sys.argv) > 1 else 150
 LOG = "/kaggle/working/Reliable-dRAG/result/dRAG_polluted_token_llama32-3B.jsonl"
 cfg = yaml.safe_load(open("configs/config.yaml"))
 srcs = cfg["data_sources"]
-short = lambda s: s.rsplit(".", 1)[-1]          # experiments_...sources_40 -> sources_40
+short = lambda s: s.rsplit(".", 1)[-1]
 url = {short(s["name"]): s["url"] for s in srcs}
 order = [short(s["name"]) for s in srcs]
 
@@ -20,7 +20,7 @@ rr = Reranker(method="hybrid", model_name=cfg["reranker"]["model_name"], device=
 bm25_orig = rr._bm25_scores
 zeros = lambda q, t: np.zeros(len(t), dtype=np.float32)
 
-VARIANTS = {   # name: (method, alpha, prior, bm25_on)
+VARIANTS = {
  "A repo hybrid a=.3 prior=.1": ("hybrid", .3, .1, True),
  "B dense only":               ("dense",  .0, .0, True),
  "C dense + prior .1":         ("dense",  .0, .1, True),

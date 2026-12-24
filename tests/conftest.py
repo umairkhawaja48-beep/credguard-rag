@@ -6,9 +6,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from credrag.config import load_config  # noqa: E402
-from credrag.data.dataset import load_dataset  # noqa: E402
-from credrag.data.toy import make_toy  # noqa: E402
+from credrag.config import load_config
+from credrag.data.dataset import load_dataset
+from credrag.data.toy import make_toy
 
 
 @pytest.fixture(scope="session")

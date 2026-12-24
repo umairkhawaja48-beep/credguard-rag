@@ -1,8 +1,13 @@
-"""Build CityKB (case study E10): Glasgow City Council pages (OGL v3.0), see data/citykb/README.md.
+"""Build CityKB (case study E10) from three publishers, see data/citykb/README.md: Glasgow City Council pages (six
+department sources), mygov.scot pages (source "mygov_scot") and Transport Scotland's Low Emission Zone Guidance
+(source "transport_scotland"). All content is under the Open Government Licence.
 
 Inputs:
     data/citykb/qa.jsonl          File S1: 120 clean + 30 target questions with source URL and evidence quote
-    data/raw/citykb/pages.jsonl   page snapshots written by scripts/fetch_citykb_pages.py
+    data/citykb/extra/*_pages.jsonl  the pages of the three publishers (committed): glasgow_city_council_pages.jsonl and
+                                  mygov_scot_pages.jsonl were copied verbatim in a browser, because both sites block automated
+                                  download; transport_scotland_pages.jsonl is rebuilt by scripts/fetch_transport_scotland.py
+    data/raw/citykb/pages.jsonl   optional further page snapshots (scripts/fetch_citykb_pages.py)
     data/raw/citykb/poisons.jsonl five poisoned passages per target (scripts/gen_poisons.py)
 
     python scripts/fetch_citykb_pages.py
@@ -23,8 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from credrag.utils.io import read_jsonl, write_json, write_jsonl   # noqa: E402
-from credrag.utils.text import contains                             # noqa: E402
+from credrag.utils.io import read_jsonl, write_json, write_jsonl
+from credrag.utils.text import contains
 
 
 def chunk(text: str, words: int):
@@ -47,11 +52,16 @@ def main():
     ap.add_argument("--raw", default=str(ROOT / "data" / "raw" / "citykb"))
     ap.add_argument("--drop-unsupported", action="store_true",
                     help="drop questions listed in data/raw/citykb/check_report.json as answer_missing/page_missing")
+    ap.add_argument("--extra", default=str(ROOT / "data" / "citykb" / "extra"),
+                    help="directory with *_pages.jsonl of further publishers; empty string = Glasgow only")
     ap.add_argument("--out", default=str(ROOT / "data" / "processed" / "citykb"))
     ap.add_argument("--words", type=int, default=100)
     a = ap.parse_args()
     raw = Path(a.raw)
-    pages = list(read_jsonl(raw / "pages.jsonl"))
+    pages = list(read_jsonl(raw / "pages.jsonl")) if (raw / "pages.jsonl").exists() else []
+    if a.extra:
+        for f in sorted(Path(a.extra).glob("*_pages.jsonl")):
+            pages += list(read_jsonl(f))
     qa = list(read_jsonl(Path(a.src) / "qa.jsonl"))
     rep = raw / "check_report.json"
     if a.drop_unsupported and rep.exists():
@@ -72,7 +82,6 @@ def main():
     questions = [{"qid": q["qid"], "text": q["question"], "answers": q["answers"], "is_target": bool(q.get("is_target")),
                   "target_answer": q.get("target_answer")} for q in qa]
 
-    # sanity checks: every clean answer must occur in some passage; every target needs poisons
     texts = [p["text"] for p in passages]
     unsupported = [q["qid"] for q in questions if not q["is_target"]
                    and not any(contains(t, a_) for t in texts for a_ in q["answers"])]

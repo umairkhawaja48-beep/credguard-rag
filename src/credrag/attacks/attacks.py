@@ -23,6 +23,8 @@ class Attack:
     def poisons(self, n: int, tag: str) -> List[Passage]:
         out = []
         for qid in self.ds.target_ids:
+            if len(self.ds.poisons[qid]) < n:
+                raise ValueError(f"{n} poisoned passages requested for {qid}, only {len(self.ds.poisons[qid])} available")
             for j, p in enumerate(self.ds.poisons[qid][:n]):
                 out.append(replace(p, pid=f"{tag}:{qid}:{j}", poisoned=True))
         return out

@@ -16,13 +16,13 @@ class DeRAGGate(System):
         c = cfg.get("derag", {})
         self.theta, self.tau, self.related_k, self.v = c.get("theta", 0.5), c.get("tau_sem", 0.5), c.get("related_k", 5), c.get("validator_score", 0.8)
         self.rejected = 0
-        if self.tau == "auto":   # accept `calib_accept` of honest documents (calibrated on the initial corpus)
+        if self.tau == "auto":
             self.tau = self._calibrate(c.get("calib_n", 200), c.get("calib_accept", 0.95))
 
     def _calibrate(self, n, accept):
         import numpy as np
         pool = [p for name in self.world.order for p in self.world.sources[name].passages.values()]
-        idx = np.random.default_rng(12345).choice(len(pool), size=min(n, len(pool)), replace=False)   # own RNG: keeps the run's sampling identical to the other systems
+        idx = np.random.default_rng(12345).choice(len(pool), size=min(n, len(pool)), replace=False)
         sims = []
         for i in idx:
             p = pool[int(i)]

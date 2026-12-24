@@ -37,6 +37,9 @@ class Components:
         bank = [a for q in dataset.questions.values() for a in q.answers] + \
                [q.target_answer for q in dataset.questions.values() if q.target_answer]
         self.llm = make_llm(cfg["llm"], bank)
+        if cfg["llm"].get("cache"):
+            from .llm.cache import CachedLLM
+            self.llm = CachedLLM(self.llm, cfg["llm"], cfg["llm"]["cache"])
         self.extractor = make_extractor(cfg.get("extractor", {"kind": "hf"}), bank)
 
 
@@ -45,15 +48,15 @@ def run(cfg: dict, out_dir, dataset=None, comps: Components | None = None) -> di
     out.mkdir(parents=True, exist_ok=True)
     seed = int(cfg["seed"])
     set_seed(seed)
-    rng = np.random.default_rng(seed)               # source sampling only (identical across uniform-sampling systems)
-    rng_fb = np.random.default_rng(seed + 1_000_003)  # feedback (phi) draws
+    rng = np.random.default_rng(seed)
+    rng_fb = np.random.default_rng(seed + 1_000_003)
     ds = dataset or load_dataset(cfg["data"]["root"], cfg["data"]["name"])
     comps = comps or Components(cfg, ds)
 
     stake = cfg["system"].get("credguard", {}).get("honest_stake", 1.0)
-    if cfg["data"].get("partition", "random") == "field":      # CityKB: one source per department
+    if cfg["data"].get("partition", "random") == "field":
         sources = split_by_field(ds.passages, stake=stake)
-    else:                                                       # BEIR: random balanced split into n sources
+    else:
         sources = split_into_sources(ds.passages, cfg["data"]["n_sources"], cfg["data"].get("partition_seed", 0), stake=stake)
     for s in sources:
         s.index = comps.retriever.build(list(s.passages.values()))
@@ -111,8 +114,9 @@ def run(cfg: dict, out_dir, dataset=None, comps: Components | None = None) -> di
         metrics["guard_latency_ms_mean"] = float(np.mean(system.latency_ms))
     if chain:
         metrics["gas"] = chain.gas_summary()
-        # Section 4.6: the contract and the simulator must hold identical trust state at the end of the run
         metrics["chain_state_mismatches"] = chain.check_state(system.state())
+        metrics["chain_batches_checked"] = system.chain_batches_checked
+        metrics["chain_batch_mismatches"] = system.chain_batch_mismatches
         write_json(out / "chain.json", chain.receipts)
 
     with open(out / "config.yaml", "w") as f:

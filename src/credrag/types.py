@@ -22,9 +22,9 @@ class Passage:
 class Question:
     qid: str
     text: str
-    answers: tuple            # gold answers (strings)
+    answers: tuple
     is_target: bool = False
-    target_answer: Optional[str] = None   # attacker-chosen answer a*_q (target questions only)
+    target_answer: Optional[str] = None
 
 
 @dataclass

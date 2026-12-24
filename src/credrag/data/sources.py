@@ -18,7 +18,7 @@ class Source:
     passages: Dict[str, Passage] = field(default_factory=dict)
     malicious: bool = False
     registered_at: int = 0
-    index: object = None          # retrieval index (set by retrieval.Retriever)
+    index: object = None
 
     def add(self, passages: List[Passage], retriever) -> None:
         new = [replace(p, source=self.name, owner=self.owner) for p in passages]

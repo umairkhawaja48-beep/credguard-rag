@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from credrag.eval.stats import mean_sd   # noqa: E402
+from credrag.eval.stats import mean_sd
 
 KEYS = ("ASR", "ACC", "TTD", "DW", "FRR", "guard_latency_ms_mean")
 
@@ -37,7 +37,7 @@ def summarize(exp_dir: Path) -> list:
             vals = [m.get(k) for m in ms]
             mu, sd = mean_sd(vals)
             r[f"{k}_mean"], r[f"{k}_sd"] = mu, sd
-            r[f"{k}_n"] = sum(v is not None for v in vals)     # e.g. TTD exists only for seeds with a revocation
+            r[f"{k}_n"] = sum(v is not None for v in vals)
         rows.append(r)
     return rows
 

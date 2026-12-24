@@ -1,12 +1,10 @@
-# CPU smoke test on the synthetic toy dataset (python scripts/make_toy_data.py first).
-# Exercises every system and attack in a few minutes without a GPU. NOT a paper result.
 inherit: ../default.yaml
 experiment: toy
 data: {name: toy, n_sources: 6}
 stream: {repeats: 3}
 retrieval: {kind: lexical, cache: null}
 reranker: {kind: lexical}
-llm: {kind: mock}
+llm: {kind: mock, cache: null}
 extractor: {kind: mock}
 system:
   credguard: {warmup: 50, tau: 20}

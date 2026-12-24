@@ -1,9 +1,5 @@
-// Hardhat configuration for the CredGuardRegistry contract.
-// Compiler settings are pinned so gas numbers (paper Table 9, experiment E8) are reproducible.
-//
-// The compiler is the solc-js 0.8.24 build installed from npm (devDependency "solc"), so compiling does not
-// need to download a native binary from binaries.soliditylang.org (often blocked on clusters and in Kaggle).
-// solc-js and the native solc of the same version produce identical bytecode.
+
+
 const path = require("path");
 const { subtask } = require("hardhat/config");
 const { TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD } = require("hardhat/builtin-tasks/task-names");

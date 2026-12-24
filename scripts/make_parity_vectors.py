@@ -15,9 +15,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from credrag.credguard.cusum import CusumParams, cusum_step, flagged          # noqa: E402
-from credrag.credguard.fixedpoint import SCALE, to_fp                         # noqa: E402
-from credrag.credguard.reputation import ReputationParams, r_hat, update_evidence  # noqa: E402
+from credrag.credguard.cusum import CusumParams, cusum_step, flagged
+from credrag.credguard.fixedpoint import SCALE, to_fp
+from credrag.credguard.reputation import ReputationParams, r_hat, update_evidence
 
 CORRECT, STEP, VIOLATION = 1, 2, 4
 
@@ -32,7 +32,6 @@ def main():
     a = ap.parse_args()
     rnd = random.Random(a.seed)
     rep, cus = ReputationParams(), CusumParams()
-    # source 0 turns malicious half way (wrong 90%), others are honest (wrong 15%)
     st = [{"g": 0, "b": 0, "c": 0, "age": 0, "mu0": to_fp(0.15), "revoked": False} for _ in range(a.sources)]
     batches, states = [], []
     for k in range(a.batches):
@@ -45,7 +44,7 @@ def main():
             f = rnd.choice([0, SCALE, SCALE, rnd.randrange(SCALE + 1)])
             flags = (0 if rnd.random() < p_wrong else CORRECT) | (STEP if rnd.random() < 0.7 else 0)
             items.append([s, f, flags])
-        for s, f, flags in items:                       # identical to systems/credguard.py::flush
+        for s, f, flags in items:
             x = st[s]
             if x["revoked"]:
                 continue

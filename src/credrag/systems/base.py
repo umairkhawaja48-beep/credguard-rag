@@ -13,18 +13,16 @@ class System:
 
     def __init__(self, world, cfg: dict, rng, llm=None, extractor=None, chain=None):
         self.world, self.cfg, self.rng, self.llm, self.extractor, self.chain = world, cfg, rng, llm, extractor, chain
-        self.n_sample = cfg.get("sources_per_query", 5)     # N
-        self.k = cfg.get("docs_to_llm", 2)                   # K
+        self.n_sample = cfg.get("sources_per_query", 5)
+        self.k = cfg.get("docs_to_llm", 2)
         for name in world.order:
             self.on_register(world.sources[name], 0)
 
-    # registry / ingestion hooks
     def on_register(self, source, t: int) -> None: pass
     def on_anchor(self, source, t: int) -> None: pass
     def admit(self, source, passages: List[Passage], t: int, world) -> List[Passage]: return list(passages)
     def revoked(self) -> set: return set()
 
-    # query path
     def sample(self, t: int) -> List[str]:
         """N draws with replacement, uniform over active sources (dRAG overrides with usefulness weights)."""
         active = [s for s in self.world.order if s not in self.revoked()]
@@ -41,5 +39,4 @@ class System:
     def end_of_step(self, t: int) -> None: pass
     def finalize(self, t: int) -> None: pass
 
-    # logging
     def trust_of(self, source: str) -> float: return float("nan")

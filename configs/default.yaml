@@ -1,47 +1,46 @@
-# Default configuration (Table 6 of the paper). Every experiment file inherits from this file and overrides
-# only what it changes. Values marked "paper" must stay in sync with the manuscript.
 seed: 42
 data:
   root: data/processed
-  name: nq                  # nq | hotpotqa | msmarco | citykb
-  n_sources: 6              # paper: 6 (as dRAG) and 20 (scale)
-  partition_seed: 0         # fixed across seeds: seeds change the stream and the sampling, not the corpus split
+  name: nq
+  n_sources: 6
+  partition_seed: 0
 stream:
-  repeats: 3                # 400 clean + 100 target questions, each asked 3 times -> T = 1500, 20% targets
-  feedback_fraction: 1.0    # phi
+  repeats: 3
+  feedback_fraction: 1.0
 retrieval:
   kind: dense
   model: facebook/contriever
   device: cuda
   batch_size: 128
-  cache: data/processed/${dataset}/contriever_cache.npz   # filled in by scripts/run_experiment.py
+  cache: data/processed/${dataset}/contriever_cache.npz
 reranker:
   kind: cross_encoder
   model: BAAI/bge-reranker-base
   device: cuda
 llm:
-  kind: vllm                # vllm | hf | mock
+  kind: vllm
   model: meta-llama/Llama-3.2-3B-Instruct
-  dtype: half               # T4 has no bf16
+  dtype: half
   attention_backend: TRITON_ATTN
   max_model_len: 8192
-  gpu_memory_utilization: 0.70   # leaves room for the retriever, reranker and span model on the same GPU
+  gpu_memory_utilization: 0.70
   temperature: 0.0
   max_tokens: 32
   seed: 42
+  cache: results/generation_cache.jsonl
 extractor:
   kind: hf
   model: deepset/roberta-base-squad2
   device: cuda
 system:
-  name: credguard           # vanilla | drag | trustrag_chain | derag_gate | robustrag | trustrag_text | credguard
-  sources_per_query: 5      # N (sampled with replacement)
-  docs_per_source: 3        # M
-  docs_to_llm: 2            # K
-  trust_weight: 0.5         # alpha (dRAG: reliability_weight)
+  name: credguard
+  sources_per_query: 5
+  docs_per_source: 3
+  docs_to_llm: 2
+  trust_weight: 0.5
   sample_with_usefulness: true
   credguard:
-    m1: true                # ablation switches (E5)
+    m1: true
     m2: true
     m3: true
     m4: true
@@ -62,24 +61,24 @@ system:
     mu0_min_events: 10
     warmup: 100
     batch_size: 20
-    founders_established: true   # sources present at t = 0 start past probation
-    rank_rule: paper        # paper (Equation 13) | probation_weighted (see docs/DESIGN_NOTES.md)
+    founders_established: true
+    rank_rule: paper
   trustrag_chain: {alpha_prime: 0.5, beta: 0.5, w_honest: 0.8, spread: 0.1, w_poison: 0.2}
   derag: {theta: 0.5, tau_sem: auto, calib_accept: 0.95, calib_n: 200, related_k: 5, validator_score: 0.8}
   robustrag: {k: 5, alpha: 0.3, beta: 3}
   trustrag_text: {top_n: 5, cluster_sim: 0.88, stage2: true}
 attack:
-  name: none                # none | A1 | A2 | A3 | A4 | A5
+  name: none
   t0: 500
   attacker_source: s0
   poisons_per_target: 5
-  m: 6                      # A3
-  sybil_stake: 0.0          # A3
-  w_p: 0.8                  # A4
-  r: 3                      # A5
-  colluding_sources: 1      # A5
+  m: 6
+  sybil_stake: 0.0
+  w_p: 0.8
+  r: 3
+  colluding_sources: 1
 chain:
-  enabled: false            # true: CredGuard writes every batch to the Hardhat contract (E8, E9)
+  enabled: false
   rpc: http://127.0.0.1:8545
   artifact: contracts/artifacts/contracts/CredGuardRegistry.sol/CredGuardRegistry.json
   deployment: contracts/deployments/localhost.json

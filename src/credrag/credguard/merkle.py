@@ -7,7 +7,7 @@ from typing import Dict, List, Sequence
 
 try:
     from eth_hash.auto import keccak as _keccak
-except Exception:  # pragma: no cover - fallback
+except Exception:
     from Crypto.Hash import keccak as _k
 
     def _keccak(b: bytes) -> bytes:
@@ -66,7 +66,7 @@ class SourceCommitments:
 
     def __init__(self):
         self.roots: Dict[int, bytes] = {}
-        self.proofs: Dict[str, tuple] = {}      # pid -> (epoch, proof, leaf)
+        self.proofs: Dict[str, tuple] = {}
         self.current_epoch = -1
 
     def commit(self, passages, epoch: int) -> bytes:

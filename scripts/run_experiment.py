@@ -34,9 +34,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from credrag.config import _merge, load_config, parse_overrides   # noqa: E402
-from credrag.data.dataset import load_dataset                     # noqa: E402
-from credrag.runner import Components, run                         # noqa: E402
+from credrag.config import _merge, load_config, parse_overrides
+from credrag.data.dataset import load_dataset
+from credrag.runner import Components, run
 
 
 def expand(cfg: dict):
@@ -47,7 +47,7 @@ def expand(cfg: dict):
             variants.append({"name": f"{sw['param'].split('.')[-1]}={v}", "set": {sw["param"]: v}, "sweep": sw["param"],
                              **{k: sw[k] for k in ("attacks", "systems") if k in sw}})
     combos = []
-    for var in variants:      # a variant or sweep may restrict the systems or attacks it is run with
+    for var in variants:
         combos += itertools.product(g.get("datasets", [cfg["data"]["name"]]), [var],
                                     var.get("systems", g.get("systems", [cfg["system"]["name"]])),
                                     var.get("attacks", g.get("attacks", [cfg["attack"]["name"]])),
@@ -111,11 +111,11 @@ def main():
             datasets[dn] = load_dataset(c["data"]["root"], dn)
         k = comp_key(c)
         if k not in comps:
-            comps.clear()                       # keep at most one set of models on the GPU
+            comps.clear()
             comps[k] = Components(c, datasets[dn])
         t = time.time()
         m = run(c, out, dataset=datasets[dn], comps=comps[k])
-        fmt = lambda v: "-" if v is None else f"{v:.1f}"      # noqa: E731
+        fmt = lambda v: "-" if v is None else f"{v:.1f}"
         print(f"  [{i}/{len(runs)}] {out.relative_to(base)}  ASR={fmt(m['ASR'])} ACC={fmt(m['ACC'])} "
               f"TTD={m['TTD']} FRR={fmt(m['FRR'])}  ({time.time() - t:.0f}s)", flush=True)
     print(f"[{name}] done in {time.time() - t_all:.0f}s")

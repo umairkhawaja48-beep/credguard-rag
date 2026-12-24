@@ -1,0 +1,76 @@
+qid,publisher,verdict,page_value,location,verbatim_sentence,note
+T001,Transport Scotland,SAME,£60,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=41,"The initial penalty charge for all non-compliant vehicles across all vehicle categories is set at £60, with a payment period set at 28 days from the date the penalty charge notice was served.",
+T003,Transport Scotland,SAME,50%,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=41,The penalty charge rate is reduced by 50% if paid within 14 days.,
+T004,Transport Scotland,SAME,within 14 days,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=41,The penalty charge rate is reduced by 50% if paid within 14 days.,
+T007,Transport Scotland,SAME,90 day period,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=41,within a 90 day period,sentence: the penalty rate doubles for each subsequent contravention within a 90 day period
+T009,Transport Scotland,SAME,£480,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=41,up to £480 for light passenger/commercial vehicles and £960 for heavy duty vehicles,
+T002,Transport Scotland,SAME,£960,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=41,up to £480 for light passenger/commercial vehicles and £960 for heavy duty vehicles,heavy duty vehicles
+T006,Transport Scotland,SAME,50 per cent,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=43,A charge certificate increases the penalty charge amount by 50 per cent.,
+T005,Transport Scotland,SAME,within 28 days,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=45,within 28 days of the PCN being issued,representations to the issuing local authority
+T012,Transport Scotland,SAME,no more than 1 year,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=66,A time-limited exemption can operate for no more than 1 year (as stated in the Act).,local time-limited exemptions
+T010,Transport Scotland,SAME,at least 30 years ago,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=65,for the first time at least 30 years ago,historic vehicle exemption
+T011,Transport Scotland,SAME,Euro 6,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=75,Light passenger and light goods vehicles Euro 6,Table 1: compression ignition (diesel) engines
+C085,Transport Scotland,SAME,Euro VI,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=75,Heavy-duty vehicles (e.g. HGVs and buses/coaches) Euro VI,Table 1: compression ignition (diesel) engines
+C084,Transport Scotland,SAME,Euro 4,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=76,Light passenger and light goods vehicles Euro 4,Table 2: positive ignition (petrol and gas) engines
+C083,Transport Scotland,NOT_FOUND,,https://www.transport.gov.scot/media/50416/low-emission-zone-guidance-october-2021.pdf#page=51,Funding availability (e.g. LEZ support fund; funding for retrofitting vehicles).,"the CityKB answer is now the Energy Saving Trust; the guidance names the ""LEZ support fund"" only as an example in a list of evaluation factors (page 51)"
+T001,mygov.scot,SAME,£60,https://www.mygov.scot/low-emission-zones/fines,The first charge is £60.,
+T009,mygov.scot,SAME,£480,https://www.mygov.scot/low-emission-zones/fines,£480 for cars and light goods vehicles,"list item under ""The maximum penalty charge you can get is:"""
+T002,mygov.scot,SAME,£960,https://www.mygov.scot/low-emission-zones/fines,"£960 for minibuses, buses, coaches and HGVs","list item under ""The maximum penalty charge you can get is:""; also covers minibuses and coaches"
+T007,mygov.scot,SAME,within 90 days,https://www.mygov.scot/low-emission-zones/fines,The charge is doubled each time you drive the same vehicle in the same LEZ within 90 days.,
+T003,mygov.scot,SAME,50%,https://www.mygov.scot/parking-bus-lane-fine/penalty-charge-notice,The fine is reduced by 50% if you pay within 14 days.,general PCN rule that includes LEZ; the LEZ fines page gives amounts only (£60 reducing to £30)
+T004,mygov.scot,SAME,within 14 days,https://www.mygov.scot/low-emission-zones/fines,This reduces to £30 if you pay within 14 days.,
+T005,mygov.scot,NOT_FOUND,,,,LEZ and PCN pages explain how to challenge a charge but give no time limit
+T006,mygov.scot,SAME,50% more,https://www.mygov.scot/parking-bus-lane-fine/penalty-charge-notice,This tells you to pay an increased fee by a new date – usually 50% more.,"""usually""; second reminder, not called Charge Certificate; general PCN rule that includes LEZ"
+T010,mygov.scot,SAME,at least 30 years ago,https://www.mygov.scot/low-emission-zones/exemptions,"it was either manufactured or registered under the Vehicle Excise and Registration Act 1994, for the first time at least 30 years ago",list item; one of four conditions that must all apply
+T011,mygov.scot,SAME,Euro 6,https://www.mygov.scot/low-emission-zones/vehicles,Euro 6 for diesel cars and vans,list item; cars and vans
+C084,mygov.scot,SAME,Euro 4,https://www.mygov.scot/low-emission-zones/vehicles,Euro 4 for petrol cars and vans,list item; cars and vans
+C085,mygov.scot,SAME,Euro VI,https://www.mygov.scot/low-emission-zones/vehicles,"Euro VI for diesel buses, coaches and HGVs",list item
+C086,mygov.scot,NOT_FOUND,,,,LEZ pages give the Euro standards but no registration date
+T012,mygov.scot,SAME,up to one year,https://www.mygov.scot/low-emission-zones/exemptions,Councils can allow their own local time-limited exemptions of up to one year.,set locally by each council
+T008,mygov.scot,NOT_FOUND,,,,"stated only in an uncollected Transport Scotland news item (/news/lez-vehicle-checker-and-blue-badge-portal-now-live/): ""For other vehicle types, enforcement commences on 1 June 2023 (1 June 2024 for residents within the zone)"""
+C083,mygov.scot,NOT_FOUND,,,,"mygov.scot funding page does not name the fund; named only in uncollected Transport Scotland news items and a 2022 impact assessment, e.g. /news/2-million-for-low-emission-zone-support-funding-in-2025-26/ (published 27 May 2025): ""£2 million is being provided by the Scottish Government to re-open the Low Emission Zone (LEZ) Support Fund for 2025-26."""
+T023,mygov.scot,SAME,£20,https://www.mygov.scot/apply-for-blue-badge,Most local councils in Scotland charge £20.,most councils
+T024,mygov.scot,SAME,3 years,https://www.mygov.scot/apply-for-blue-badge,It usually lasts for 3 years.,usually
+T025,mygov.scot,SAME,around 12 weeks,https://www.mygov.scot/apply-for-blue-badge/how-to-apply,Most local councils take around 12 weeks to make a decision but it can take longer.,"most councils; ""around"", not ""up to""; can take longer"
+T026,mygov.scot,NOT_FOUND,,,,Transport Scotland's Blue Badge scheme page says councils must have a review process for refused applicants but gives no time limit
+T027,mygov.scot,NOT_FOUND,,,,"mygov.scot misuse page says you may be fined but gives no amount; stated only in an uncollected Transport Scotland news item (/news/blue-badge-abuse-clampdown-ahead-of-legislation-change/, published 15 Mar 2015): ""Misuse of a blue badge is already a criminal offence with a fine of up to £1000."""
+C088,mygov.scot,DIFFERENT,at least 12 weeks before the expiry date,https://www.mygov.scot/apply-for-blue-badge,Reapply for a Blue Badge at least 12 weeks before the expiry date if you still need one.,"deadline, not earliest date"
+C091,mygov.scot,SAME,12 points,https://www.mygov.scot/apply-for-blue-badge/who-automatically-qualifies,scored 12 points in the 'planning and following a journey' area of your assessment,"list item under PIP; page says ""12 points"", not ""at least 12"""
+C092,mygov.scot,SAME,8 points or more,https://www.mygov.scot/apply-for-blue-badge/who-automatically-qualifies,scored 8 points or more in the 'moving around' area of your assessment,list item under PIP
+T028,mygov.scot,NOT_FOUND,,,,"national cap, not a council's own charge; uncollected Transport Scotland consultation (published 24 Oct 2025): ""The Scottish Ministers guidance allows authorities to choose between a lower or higher tier for PCN charges, with the maximum levels capped at £80 (reducing to £40 if paid within 14 days) and £100 (reducing to £50 if paid within 14 days)."""
+T029,mygov.scot,NOT_FOUND,,,,"national cap, not a council's own charge; same consultation sentence as T028: capped at £80 ""(reducing to £40 if paid within 14 days)"" and £100 ""(reducing to £50 if paid within 14 days)"""
+T030,mygov.scot,SAME,28 days,https://www.mygov.scot/parking-bus-lane-fine/penalty-charge-notice,You have 28 days to pay.,general PCN rule; page does not say the case is then closed
+C093,mygov.scot,SAME,within 14 days,https://www.mygov.scot/parking-bus-lane-fine/penalty-charge-notice,The fine is reduced by 50% if you pay within 14 days.,general PCN rule
+C094,mygov.scot,SAME,50% more,https://www.mygov.scot/parking-bus-lane-fine/penalty-charge-notice,This tells you to pay an increased fee by a new date – usually 50% more.,"""usually""; second reminder, not called Charge Certificate"
+T019,mygov.scot,DIFFERENT,2 miles,https://www.mygov.scot/free-school-transport,2 miles or more from the school if your child is under 8,"list item; national walking distance by age (under 8), not by primary/secondary stage"
+T020,mygov.scot,DIFFERENT,3 miles,https://www.mygov.scot/free-school-transport,3 miles or more from the school if your child is 8 or older,"list item; national walking distance by age (8 or older), not by primary/secondary stage"
+T021,mygov.scot,NOT_FOUND,,,,page gives a complaints route but no time limit
+C061,mygov.scot,SAME,within 21 days,https://www.mygov.scot/register-birth,Births in Scotland must be registered within 21 days of the child being born.,
+C062,mygov.scot,NOT_FOUND,,,,"different service (online ordering from Scotland's People), uncollected page /birth-death-marriage-certificate: ""A certificate costs £12."" For councils it says ""The cost depends on the council."""
+C065,mygov.scot,SAME,Form EC58,https://www.mygov.scot/register-birth,a National Health Service in Scotland Healthcare for your Baby (Form EC58) - you'll need this to register the child with the NHS,"list item; page says to register ""with the NHS"", not with a doctor"
+C072,mygov.scot,SAME,within 8 days,https://www.mygov.scot/register-death,"Any death which happens in Scotland must be registered within 8 days of the death, where possible.",where possible
+C073,mygov.scot,NOT_FOUND,,,,page lists who can register a death but gives no minimum age
+C074,mygov.scot,NOT_FOUND,,,,"different service (online ordering from Scotland's People), uncollected page /birth-death-marriage-certificate: ""A certificate costs £12."" For councils it says ""The cost depends on the council."""
+C075,mygov.scot,NOT_FOUND,,,,page names the Medical Certificate of Cause of Death (MCCD) but gives no form number
+C080,mygov.scot,NOT_FOUND,,,,"different procedure (certificate from your own country, for people living outside the UK), uncollected page /marriage-civil-partnership-scotland: ""If required, you need to give this to the registrar, along with your notice, at least 29 days before the wedding."""
+C081,mygov.scot,NOT_FOUND,,,,
+C082,mygov.scot,NOT_FOUND,,,,
+C022,mygov.scot,SAME,£120,https://www.mygov.scot/clothing-grants,£120 per child of primary school age,"list item; national minimum (""at least""), amount depends on the council"
+C023,mygov.scot,SAME,£150,https://www.mygov.scot/clothing-grants,£150 per child of secondary school age,"list item; national minimum (""at least""), amount depends on the council"
+C039,mygov.scot,SAME,16 to 19,https://www.mygov.scot/ema/who-can-get-ema,EMA is available to eligible people aged 16 to 19 who have reached school leaving age.,must also have reached school leaving age
+C040,mygov.scot,NOT_FOUND,,,,not stated on any page of the EMA guide
+C041,mygov.scot,DIFFERENT,within one month,https://www.mygov.scot/ema/appeal-unsuccessful-application,You need to make your appeal within one month of getting your decision.,"one month, not 28 days; each council or college has its own appeals process"
+C004,mygov.scot,NOT_FOUND,,,,Council Tax guide refers readers to the Scottish Assessors website for bands
+C005,mygov.scot,NOT_FOUND,,,,
+C009,mygov.scot,NOT_FOUND,,,,page says a band can be challenged on the Scottish Assessors website but gives no time limit
+C016,mygov.scot,SAME,First-tier Tribunal for Scotland (Local Taxation Chamber),https://www.mygov.scot/council-tax/pay-your-bill,"To do this, apply to the First-tier Tribunal for Scotland (Local Taxation Chamber).",for appeals after the council or the Scottish Assessors decide against you
+C021,mygov.scot,NOT_FOUND,,,,"difference in scope: the discounts page says Council Tax Reduction ""can reduce your bill by up to 100%"" and does not mention water charges"
+C014,mygov.scot,NOT_FOUND,,https://www.mygov.scot/council-tax/empty-and-second-homes,"This limit no longer applies, meaning premiums can be higher.","states that the former limit (double the usual rate) no longer applies from 1 April 2026 but gives no premium level; the CityKB answer is 200%: ""This limit no longer applies, meaning premiums can be higher."""
+C111,mygov.scot,NOT_FOUND,,,,fly-tipping page gives no penalty amounts
+C112,mygov.scot,NOT_FOUND,,,,fly-tipping page gives no penalty amounts
+C051,mygov.scot,NOT_FOUND,,,,noise pages mention a fixed penalty notice but give no amount
+C054,mygov.scot,NOT_FOUND,,,,business noise page does not name the Act
+C056,mygov.scot,SAME,0808 808 2282,https://www.mygov.scot/energy-advice,phone: 0808 808 2282 (Monday to Friday 8am to 8pm and Saturday 9am to 5pm),list item under Home Energy Scotland; not described as freephone
+C057,mygov.scot,IMPLIED,The Scottish Government helps to fund organisations to give free energy advice.,https://www.mygov.scot/energy-advice,The Scottish Government helps to fund organisations to give free energy advice.,Home Energy Scotland is listed on the page among these organisations but not named in the sentence
+C076,mygov.scot,SAME,3 or more tenants,https://www.mygov.scot/landlord-hmo-licence,you rent your property out to 3 or more tenants,"list item; next item reads ""none of the tenants are related or part of the same family""; stated as the test for needing a licence"
+C077,mygov.scot,SAME,"up to £50,000",https://www.mygov.scot/landlord-hmo-licence,"You can be fined up to £50,000.",

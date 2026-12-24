@@ -1,5 +1,5 @@
-// Tests for CredGuardRegistry: access control, Merkle commitments, reputation arithmetic, CUSUM revocation
-// with slashing, and exact parity with the Python simulator (vectors from scripts/make_parity_vectors.py).
+
+
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 const { defaultParams, SCALE } = require("../scripts/params");
@@ -40,7 +40,7 @@ describe("CredGuardRegistry", function () {
       ethers.solidityPackedKeccak256(["bytes32", "bytes32", "uint256"], [nameHash(`d${i}`), nameHash(t), 0]));
     const pair = (x, y) => (x < y ? ethers.keccak256(ethers.concat([x, y])) : ethers.keccak256(ethers.concat([y, x])));
     const n01 = pair(leaves[0], leaves[1]);
-    const root = pair(n01, leaves[2]);   // odd node carried up, as in credguard/merkle.py
+    const root = pair(n01, leaves[2]);
     await c.connect(alice).anchorRoot(0, 0, root);
     expect(await c.verifyLeaf(0, 0, [leaves[1], leaves[2]], leaves[0])).to.equal(true);
     expect(await c.verifyLeaf(0, 0, [n01], leaves[2])).to.equal(true);
@@ -55,7 +55,7 @@ describe("CredGuardRegistry", function () {
     const { c, alice } = await deploy();
     await c.register(nameHash("s0"), alice.address, 0);
     for (let i = 0; i < 300; i++) await c.batchFeedback([{ source: 0, f: SCALE, flags: CORRECT }]);
-    expect(await c.reputation(0)).to.equal(9500n); // capped at R_max = 0.95
+    expect(await c.reputation(0)).to.equal(9500n);
   });
 
   it("revokes and slashes a source whose error rate jumps (CUSUM)", async () => {
@@ -68,7 +68,7 @@ describe("CredGuardRegistry", function () {
       await c.batchFeedback([{ source: 0, f: SCALE, flags: STEP }]);
       if ((await c.getSource(0)).revoked) revokedAt = i + 1;
     }
-    // C grows by 1 - 0.1 - 0.05 = 0.85 per wrong answer; it exceeds h = 5 after 6 steps
+
     expect(revokedAt).to.equal(6);
     expect((await c.getSource(0)).stake).to.equal(0n);
     expect((await ethers.provider.getBalance(treasury.address)) - before).to.equal(ethers.parseEther("2"));

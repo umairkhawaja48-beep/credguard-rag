@@ -48,12 +48,8 @@ class TrustRAGText(System):
                 if len(idx) >= 2:
                     s = e[idx] @ e[idx].T
                     np.fill_diagonal(s, -1.0)
-                    # near-duplicate filter inside the cluster (TrustRAG's ROUGE-style check): every
-                    # document whose closest neighbour in the same cluster exceeds `cluster_sim` is removed
                     drop |= {int(idx[i]) for i in range(len(idx)) if s[i].max() > self.sim}
             if drop:
-                # If every top-n document falls in a suspicious cluster, TrustRAG answers from the
-                # model's internal knowledge only, i.e. with an empty context.
                 self.removed += len(drop)
                 top = [c for i, c in enumerate(top) if i not in drop]
         if not top:

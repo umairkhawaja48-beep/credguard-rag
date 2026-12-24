@@ -9,8 +9,8 @@ from pathlib import Path
 
 REPO = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(REPO / "drag_python_client"))
-from drag_python_client import DragScoresClient  # noqa: E402
-from eth_account import Account  # noqa: E402
+from drag_python_client import DragScoresClient
+from eth_account import Account
 
 restore = None
 if "--restore" in sys.argv:

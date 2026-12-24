@@ -23,8 +23,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from aggregate import load_runs           # noqa: E402
-from credrag.utils.io import read_jsonl   # noqa: E402
+from aggregate import load_runs
+from credrag.utils.io import read_jsonl
 
 
 def check_run(m: dict, rd: Path) -> list:

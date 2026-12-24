@@ -1,7 +1,5 @@
-// Deploy CredGuardRegistry and write the address to deployments/<network>.json.
-// Usage: npx hardhat node   (terminal 1)
-//        npx hardhat run scripts/deploy.js --network localhost   (terminal 2)
-// Parameters can be overridden with CREDGUARD_PARAMS='{"lambda":0.98,"rho":2.0,...}'.
+
+
 const fs = require("fs");
 const path = require("path");
 const hre = require("hardhat");

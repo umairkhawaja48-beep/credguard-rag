@@ -1,6 +1,4 @@
 #!/bin/bash
-# Clean restart of the whole stack: chain (scores back to 10.0), six data sources, LLM service.
-# Usage: bash restart_stack.sh [seed]      (default seed 42; use 43 and 44 for the repeats)
 REPO=/kaggle/working/Reliable-dRAG
 PY=/kaggle/working/venv/bin/python
 SEED=${1:-42}

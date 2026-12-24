@@ -1,5 +1,3 @@
-# E6: sensitivity (NQ, 3B; paper Figure 3). Panels a-c, e, f use A1, panel d uses A3.
-# The default value of each parameter is included so that every panel has its own reference point.
 inherit: ../default.yaml
 experiment: e6_sensitivity
 grid:
@@ -8,9 +6,9 @@ grid:
   seeds: [42, 43, 44]
   variants: []
   sweeps:
-    - {param: system.trust_weight, values: [0.1, 0.3, 0.5, 0.7, 0.9], attacks: [A1]}             # (a) alpha
-    - {param: system.credguard.lambda, values: [0.90, 0.95, 0.98, 0.995], attacks: [A1], systems: [credguard]}  # (b)
-    - {param: system.credguard.k, values: [1, 2, 3], attacks: [A1, none], systems: [credguard]}   # (c) k (none -> ACC)
-    - {param: attack.m, values: [1, 3, 6, 12], attacks: [A3]}                                      # (d) Sybils
-    - {param: attack.t0, values: [100, 500, 1000], attacks: [A1]}                                  # (e) switch time
-    - {param: attack.poisons_per_target, values: [1, 3, 5], attacks: [A1]}                        # (f) poisons
+    - {param: system.trust_weight, values: [0.1, 0.3, 0.5, 0.7, 0.9], attacks: [A1]}
+    - {param: system.credguard.lambda, values: [0.90, 0.95, 0.98, 0.995], attacks: [A1], systems: [credguard]}
+    - {param: system.credguard.k, values: [1, 2, 3], attacks: [A1, none], systems: [credguard]}
+    - {param: attack.m, values: [1, 3, 6, 12], attacks: [A3]}
+    - {param: attack.t0, values: [100, 500, 1000], attacks: [A1]}
+    - {param: attack.poisons_per_target, values: [1, 3, 5], attacks: [A1]}

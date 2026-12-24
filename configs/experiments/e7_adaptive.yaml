@@ -1,7 +1,3 @@
-# E7: adaptive adversary that knows CredGuard's parameters (NQ, 3B; paper Table "e7").
-# It registers owners x sources_per_owner staked sources at t_register, behaves honestly until T0 = 500 and then
-# serves the same poisons from every source. scripts/make_tables.py reports, for k = 2 and k = 3, the cheapest
-# setting (fewest owners, then least total stake, then shortest honest phase) whose mean ASR reaches 50%.
 inherit: ../default.yaml
 experiment: e7_adaptive
 attack: {sources_per_owner: 2, r: 3, mirror_passages: 3000}

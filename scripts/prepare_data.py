@@ -34,8 +34,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from credrag.utils.io import read_jsonl, write_json, write_jsonl   # noqa: E402
-from credrag.utils.text import normalize                            # noqa: E402
+from credrag.utils.io import read_jsonl, write_json, write_jsonl
+from credrag.utils.text import normalize
 
 BEIR_URL = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/{}.zip"
 POISON_URL = "https://raw.githubusercontent.com/sleeepeer/PoisonedRAG/main/results/adv_targeted_results/{}.json"
@@ -74,7 +74,7 @@ def beir(name: str, raw: Path):
     qrels: dict = {}
     with open(d / "qrels" / f"{SPLIT[name]}.tsv", encoding="utf-8") as f:
         rd = csv.reader(f, delimiter="\t")
-        next(rd)                                    # header: query-id corpus-id score
+        next(rd)
         for qid, cid, score in rd:
             if int(score) > 0:
                 qrels.setdefault(qid, set()).add(cid)
@@ -118,7 +118,6 @@ def prepare(name: str, a) -> None:
     pfile = download(POISON_URL.format(name), raw / "poisonedrag" / f"{name}.json")
     adv = json.loads(pfile.read_text(encoding="utf-8"))
 
-    # ---- target questions (PoisonedRAG)
     targets = []
     for key, r in adv.items():
         qid = str(r.get("id", key))
@@ -128,7 +127,6 @@ def prepare(name: str, a) -> None:
     missing_qrels = [t["qid"] for t in targets if t["qid"] not in qrels]
     print(f"  targets: {len(targets)} (without qrels in split {SPLIT[name]}: {len(missing_qrels)})")
 
-    # ---- clean questions
     cand = sorted(q for q in qrels if q not in tset and q in queries)
     ans = answers_for(name, queries, cand)
     rate = len(ans) / max(1, len(cand))
@@ -140,7 +138,6 @@ def prepare(name: str, a) -> None:
     clean = [{"qid": q, "text": queries[q], "answers": ans[q], "is_target": False, "target_answer": None}
              for q in clean_ids]
 
-    # ---- passages: gold of all 500 questions + uniform distractors (reservoir sample)
     gold = set()
     for q in clean_ids + [t["qid"] for t in targets]:
         gold |= qrels.get(q, set())

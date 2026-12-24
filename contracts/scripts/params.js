@@ -1,5 +1,5 @@
-// Default CredGuard parameters (paper Table 6) in fixed point, SCALE = 10_000.
-// Must match configs/default.yaml -> system.credguard.
+
+
 const SCALE = 10000;
 const fp = (x) => Math.round(x * SCALE);
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from credrag.data.toy import make_toy   # noqa: E402
+from credrag.data.toy import make_toy
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

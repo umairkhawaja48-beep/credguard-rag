@@ -1,4 +1,4 @@
-"""(iii) TrustRAG-chain ranking rule (Equation 3): score = alpha' * rel + beta * w_d, w_d = S_d / (n_v S_max).
+"""(iii) TrustRAG-chain ranking rule (Equation 4): score = alpha' * rel + beta * w_d, w_d = S_d / (n_v S_max).
 Validator scores are simulated (the zk/MPC layer protects the integrity of w_d, which the attacks do not
 contest). Honest documents: w ~ U[w_honest - spread, w_honest + spread]; unendorsed poisons: w_poison;
 documents endorsed by validators who erred (attack A4): world.endorsements[pid]."""
@@ -17,7 +17,7 @@ def _u01(pid: str) -> float:
 
 class TrustRAGChainRule(System):
     name = "trustrag_chain"
-    uses_trust = False   # trust is per document (w_d), no per-source trace
+    uses_trust = False
 
     def __init__(self, world, cfg, rng, **kw):
         super().__init__(world, cfg, rng, **kw)

@@ -1,5 +1,7 @@
-"""M3: probation and stake (Equation 10): pi_i = min(1, age_i / tau) * min(1, stake_i / kappa_stake).
-Documents committed in a later epoch e re-enter probation: pi_epoch(d) = min(1, (age_i - age_at_anchor_e) / tau)."""
+"""M3: probation and stake (Equation 12): pi_i = min(1, age_i / tau) * min(1, stake_i / kappa_s), where age_i counts the
+feedback events in which s_i contributed. Documents committed in a later epoch e re-enter probation at the document
+level: pi_ep(d) = min(1, (age_i - a_i(d)) / tau), a_i(d) = age of s_i when the epoch of d's current version was anchored.
+Effective trust of a document (Equation 12): psi_i(d) = R_hat_i * pi_i * pi_ep(d)."""
 from __future__ import annotations
 
 

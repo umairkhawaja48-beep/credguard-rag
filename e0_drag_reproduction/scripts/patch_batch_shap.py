@@ -15,7 +15,6 @@ def patch(path, old, new, marker):
     assert s.count(old) == 1, f"{Path(path).name}: anchor not found exactly once: {old[:70]!r}"
     Path(path).write_text(s.replace(old, new)); print("patched:", Path(path).name)
 
-# 1) VLLMModel.generate_batch (same template and post-processing as VLLMModel.__call__)
 patch(REPO / "drag_llm_service/src/models/open_model.py",
  "    def restart(self):",
  '''    def generate_batch(self, prompts, chunk=128):
@@ -37,7 +36,6 @@ patch(REPO / "drag_llm_service/src/models/open_model.py",
 
     def restart(self):''', "def generate_batch")
 
-# 2) LocalModel.generate_batch
 patch(REPO / "drag_llm_service/src/mc_shap/base.py",
  '''        response = self.model(prompt)
         self.model.restart()
@@ -51,7 +49,6 @@ patch(REPO / "drag_llm_service/src/mc_shap/base.py",
         return self.model.generate_batch(prompts)
 ''', "def generate_batch")
 
-# 3) BaseSHAP: use the batch path when the model offers it
 patch(REPO / "drag_llm_service/src/mc_shap/base.py",
  '''        responses = {}
         for idx, (combination, indexes) in enumerate(tqdm(all_combinations, desc="Processing combinations")):''',

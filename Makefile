@@ -1,4 +1,3 @@
-# Convenience targets. Every target is a thin wrapper around a script; see README.md.
 PY ?= python
 
 .PHONY: install test smoke contracts gas node data tables figures check clean

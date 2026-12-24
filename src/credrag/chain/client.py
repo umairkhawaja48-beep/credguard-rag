@@ -49,7 +49,6 @@ class ChainClient:
         self.index: Dict[str, int] = {}
         self.receipts: List[dict] = []
 
-    # ------------------------------------------------------------------ deployment
     def deploy(self, lam_fp: int, rho_fp: int, rmax_fp: int, rhov_fp: int, h_fp: int, kappa_fp: int, cusum_enabled: bool):
         C = self.w3.eth.contract(abi=self.abi, bytecode=self.bytecode)
         params = (lam_fp, rho_fp, rmax_fp, rhov_fp, h_fp, kappa_fp, bool(cusum_enabled))
@@ -70,7 +69,6 @@ class ChainClient:
     def _send(self, kind: str, fn, n_items: int = 0, value: int = 0):
         return self._wait(kind, fn.transact({"from": self.operator, "value": value}), n_items)
 
-    # ------------------------------------------------------------------ CredGuard hooks
     def register(self, name: str, owner: str, stake: float, age: int = 0):
         h = self.Web3.keccak(text=name)
         self._send("register", self.contract.functions.register(h, owner_address(owner), int(age)), 1,
@@ -91,12 +89,10 @@ class ChainClient:
         if items:
             self._send("batchFeedback", self.contract.functions.batchFeedback(items), len(items))
 
-    # ------------------------------------------------------------------ reporting
     def onchain_state(self) -> Dict[str, dict]:
         out = {}
         for name, i in self.index.items():
             s = self.contract.functions.getSource(i).call()
-            # struct order: owner, stake, g, b, c, age, mu0, epoch, registered, revoked
             out[name] = {"g": s[2], "b": s[3], "c": s[4], "age": s[5], "revoked": s[9],
                          "rep": self.contract.functions.reputation(i).call() / SCALE}
         return out

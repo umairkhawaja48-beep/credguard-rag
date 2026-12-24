@@ -4,7 +4,7 @@ Usage: python check_authors_log.py /path/to/Reliable-dRAG/result/dRAG_polluted_t
 """
 import json, sys
 
-WARMUP = 500  # dRAG Table 1 caption: "reported after 500 warmup queries"
+WARMUP = 500
 
 rows = [json.loads(line) for line in open(sys.argv[1], encoding="utf-8")]
 correct = [bool(r["correctness"]) for r in rows]

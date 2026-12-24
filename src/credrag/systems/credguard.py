@@ -35,11 +35,11 @@ class SourceState:
     b: int = 0
     age: int = 0
     c: int = 0
-    mu0: int = -1                     # -1 = not set yet (CUSUM inactive)
+    mu0: int = -1
     revoked: bool = False
     revoked_at: int = -1
     epoch: int = -1
-    doc_since: Dict[str, int] = field(default_factory=dict)    # pid -> age when its content was committed
+    doc_since: Dict[str, int] = field(default_factory=dict)
     warm_events: int = 0
     warm_wrong: int = 0
 
@@ -52,41 +52,36 @@ class CredGuard(System):
         c = cfg.get("credguard", {})
         self.mods = {m: c.get(m, True) for m in ("m1", "m2", "m3", "m4", "m5")}
         self.rep = ReputationParams(c.get("lambda", 0.98), c.get("rho", 2.0), c.get("r_max", 0.95), c.get("rho_v", 1.0))
-        if not self.mods["m2"]:      # ablation: no forgetting, no cap, no extra penalty
+        if not self.mods["m2"]:
             self.rep = ReputationParams(1.0, 1.0, 1.0, self.rep.rho_v)
         self.cus = CusumParams(c.get("h", 5.0), c.get("kappa_c", 0.05), c.get("mu0_default", 0.5), c.get("mu0_min_events", 10))
         self.tau, self.kappa_stake, self.k_owners = c.get("tau", 50), c.get("kappa_stake", 1.0), c.get("k", 2)
         self.pi_min, self.f1 = c.get("pi_min", 1.0), c.get("match_f1", 0.5)
         self.batch_size, self.warmup = c.get("batch_size", 20), c.get("warmup", 100)
         self.alpha = cfg.get("trust_weight", 0.5)
-        # "paper": Equation (13), score = (1-a) rel + a gate T.
-        # "probation_weighted": score = (1-a) rel * pi_eff + a gate T, so that documents of sources or epochs in
-        #  probation also lose relevance weight (new identities are low-impact, requirement R3).
         self.rank_rule = c.get("rank_rule", "paper")
         self.founders_established = c.get("founders_established", True)
         self.S: Dict[str, SourceState] = {}
         self.commit: Dict[str, SourceCommitments] = {}
         self.queue: List[tuple] = []
+        self.chain_batches_checked, self.chain_batch_mismatches = 0, []
         self.mu0_pooled = to_fp(self.cus.mu0_default)
         self.latency_ms: List[float] = []
         self.flushes = 0
         chain = kw.get("chain")
-        if chain is not None:     # on-chain mode: a fresh registry with exactly this run's parameters
+        if chain is not None:
             chain.deploy(self.rep.lam_fp, self.rep.rho_fp, self.rep.rmax_fp, self.rep.rhov_fp,
                          self.cus.h_fp, self.cus.kappa_fp, self.mods["m5"])
-        self._founding = True            # sources registered while the service is created are the founders
+        self._founding = True
         super().__init__(world, cfg, rng, **kw)
         self._founding = False
 
-    # ------------------------------------------------------------------ registry / commitments (M1, M3)
     def on_register(self, source, t):
-        # Sources that exist when the service starts are the vetted founding departments: they start past
-        # probation (age = tau). Sources registered later (even at t = 0), e.g. Sybils, start at age 0.
         self.S[source.name] = SourceState(owner=source.owner, stake=source.stake,
                                           age=self.tau if (self._founding and self.founders_established) else 0)
         self.commit[source.name] = SourceCommitments()
         if t >= self.warmup and self.mods["m5"]:
-            self.S[source.name].mu0 = self.mu0_pooled          # late joiners get the pooled honest rate
+            self.S[source.name].mu0 = self.mu0_pooled
         if self.chain:
             st = self.S[source.name]
             self.chain.register(source.name, source.owner, source.stake, st.age)
@@ -110,7 +105,6 @@ class CredGuard(System):
     def revoked(self):
         return {s for s, st in self.S.items() if st.revoked}
 
-    # ------------------------------------------------------------------ trust
     def source_pi(self, s: str) -> float:
         st = self.S[s]
         return 1.0 if not self.mods["m3"] else probation(st.age, st.stake, self.tau, self.kappa_stake)
@@ -132,7 +126,6 @@ class CredGuard(System):
         st = self.S.get(source)
         return float("nan") if st is None else r_hat(st.g, st.b, self.rep) * self.source_pi(source)
 
-    # ------------------------------------------------------------------ query path (Algorithm 1)
     def select(self, q, cands, t):
         t0 = time.perf_counter()
         keep = []
@@ -161,20 +154,18 @@ class CredGuard(System):
         order = np.argsort(-score, kind="stable")[: self.k] if len(keep) else []
         return [keep[i] for i in order]
 
-    # ------------------------------------------------------------------ feedback (Algorithm 2)
     def feedback(self, q, y, selected, correct, t):
-        stepped = set()
+        F: Dict[str, float] = {}
         for c in selected:
             s = c.passage.source
-            f = contribution(c.passage, q)
-            flags = CORRECT if correct else 0
-            if f > 0 and s not in stepped:
-                flags |= STEP
-                stepped.add(s)
-                if t < self.warmup:
-                    self.S[s].warm_events += 1
-                    self.S[s].warm_wrong += 0 if correct else 1
-            self.queue.append((s, to_fp(f), flags))
+            F[s] = max(F.get(s, 0.0), contribution(c.passage, q))
+        for s, f in F.items():
+            if f <= 0:
+                continue
+            if t < self.warmup:
+                self.S[s].warm_events += 1
+                self.S[s].warm_wrong += 0 if correct else 1
+            self.queue.append((s, to_fp(f), (CORRECT if correct else 0) | STEP))
 
     def end_of_step(self, t):
         if t + 1 == self.warmup and self.mods["m5"]:
@@ -213,10 +204,12 @@ class CredGuard(System):
                 if st.mu0 >= 0 and self.mods["m5"]:
                     st.c = cusum_step(st.c, not (flags & CORRECT), st.mu0, self.cus)
                     if flagged(st.c, self.cus):
-                        st.revoked, st.revoked_at, st.stake = True, t, 0.0
-                        self.world.log.append({"t": t, "event": "revoke", "source": s})
+                        st.revoked, st.revoked_at, st.stake = True, t + 1, 0.0
+                        self.world.log.append({"t": t + 1, "event": "revoke", "source": s})
         if self.chain:
             self.chain.batch_feedback(items)
+            self.chain_batches_checked += 1
+            self.chain_batch_mismatches += [(self.flushes, s) for s in self.chain.check_state(self.state())]
 
     def state(self) -> dict:
         return {s: {"g": st.g, "b": st.b, "age": st.age, "c": st.c, "mu0": st.mu0, "revoked": st.revoked}
